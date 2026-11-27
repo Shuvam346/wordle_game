@@ -1,0 +1,480 @@
+/* ==========================================================================
+   Design Tokens & Global Reset
+   ========================================================================== */
+
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f5f7;
+  --text-primary: #1a1a1b;
+  --text-secondary: #565758;
+  --text-inverse: #ffffff;
+
+  --border-light: #d3d6da;
+  --border-filled: #878a8c;
+  --border-header: #e3e5e8;
+
+  --color-correct: #6aaa64;
+  --color-present: #c9b458;
+  --color-absent: #787c7e;
+
+  --key-bg: #d3d6da;
+  --key-bg-hover: #c5c9ce;
+  --key-text: #1a1a1b;
+
+  --toast-bg: #1a1a1b;
+  --toast-text: #ffffff;
+  --modal-backdrop: rgba(15, 23, 42, 0.45);
+
+  --tile-size: clamp(46px, 7.2vh, 62px);
+  --tile-gap: 6px;
+}
+
+:root[data-theme='dark'] {
+  --bg-page: #121213;
+  --bg-surface: #1a1a1b;
+  --bg-subtle: #272729;
+  --text-primary: #f8f8f8;
+  --text-secondary: #a1a3a6;
+  --text-inverse: #ffffff;
+
+  --border-light: #3a3a3c;
+  --border-filled: #565758;
+  --border-header: #2c2c2e;
+
+  --color-correct: #538d4e;
+  --color-present: #b59f3b;
+  --color-absent: #3a3a3c;
+
+  --key-bg: #818384;
+  --key-bg-hover: #6e7071;
+  --key-text: #ffffff;
+
+  --toast-bg: #f8f8f8;
+  --toast-text: #121213;
+  --modal-backdrop: rgba(0, 0, 0, 0.65);
+}
+
+:root[data-contrast='high'] {
+  --color-correct: #f5793a;
+  --color-present: #85c0f9;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#root {
+  height: 100%;
+}
+
+/* ==========================================================================
+   Application Shell & Header
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100dvh;
+  max-width: 540px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 12px 12px;
+}
+
+.header {
+  width: 100%;
+  height: 58px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--border-header);
+  flex-shrink: 0;
+}
+
+.header__group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header__group--left {
+  justify-self: start;
+}
+
+.header__group--right {
+  justify-self: end;
+}
+
+.header__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: center;
+}
+
+.header__title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: var(--text-primary);
+  user-select: none;
+}
+
+.header__badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background-color: var(--color-correct);
+  color: var(--text-inverse);
+}
+
+.icon-button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.icon-button:hover {
+  background-color: var(--bg-subtle);
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid var(--color-correct);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Main Play Area & Toast
+   ========================================================================== */
+
+.game-main {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  gap: 8px;
+}
+
+.toast-container {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.toast {
+  background-color: var(--toast-bg);
+  color: var(--toast-text);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+  animation: toastFadeIn 0.18s ease-out;
+}
+
+/* ==========================================================================
+   6x5 Game Board & Tiles
+   ========================================================================== */
+
+.board-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.game-board {
+  display: grid;
+  grid-template-rows: repeat(6, var(--tile-size));
+  gap: var(--tile-gap);
+}
+
+.board-row {
+  display: grid;
+  grid-template-columns: repeat(5, var(--tile-size));
+  gap: var(--tile-gap);
+}
+
+.board-row--shake {
+  animation: rowShake 0.45s ease-in-out;
+}
+
+.tile {
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--border-light);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.4rem, 3.4vh, 1.95rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  transition: border-color 0.12s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.tile.empty {
+  border-color: var(--border-light);
+}
+
+.tile.filled {
+  border-color: var(--border-filled);
+  animation: tilePop 0.11s ease-in-out;
+}
+
+.tile.active.empty {
+  border-color: var(--border-light);
+}
+
+.tile.correct {
+  background-color: var(--color-correct);
+  border-color: var(--color-correct);
+  color: var(--text-inverse);
+}
+
+.tile.present {
+  background-color: var(--color-present);
+  border-color: var(--color-present);
+  color: var(--text-inverse);
+}
+
+.tile.absent {
+  background-color: var(--color-absent);
+  border-color: var(--color-absent);
+  color: var(--text-inverse);
+}
+
+.tile--mini {
+  width: 40px;
+  height: 40px;
+  font-size: 1.25rem;
+}
+
+/* Staggered tile reveal & win bounce */
+.tile--reveal {
+  animation: tileFlip 0.48s ease forwards;
+}
+
+.tile--bounce {
+  animation: tileBounce 0.45s ease;
+}
+
+.tile--delay-0 {
+  animation-delay: 0ms;
+}
+
+.tile--delay-1 {
+  animation-delay: 140ms;
+}
+
+.tile--delay-2 {
+  animation-delay: 280ms;
+}
+
+.tile--delay-3 {
+  animation-delay: 420ms;
+}
+
+.tile--delay-4 {
+  animation-delay: 560ms;
+}
+
+/* ==========================================================================
+   Inline Game Over Banner & Shared Buttons
+   ========================================================================== */
+
+.game-over-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.925rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.btn--compact {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+
+.btn--primary {
+  background-color: var(--color-correct);
+  color: var(--text-inverse);
+}
+
+.btn--primary:hover {
+  opacity: 0.9;
+}
+
+.btn--secondary {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-light);
+}
+
+.btn--secondary:hover {
+  background-color: var(--border-light);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-correct);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes tilePop {
+  0% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes tileFlip {
+  0% {
+    transform: rotateX(0deg);
+  }
+  45% {
+    transform: rotateX(90deg);
+  }
+  55% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes tileBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  70% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes rowShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes toastFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  :root {
+    --tile-size: clamp(44px, 12.8vw, 56px);
+    --tile-gap: 5px;
+  }
+
+  .app-shell {
+    padding: 0 8px 10px;
+  }
+
+  .header {
+    height: 52px;
+  }
+
+  .header__title {
+    font-size: 1.45rem;
+  }
+
+  .toast-container {
+    min-height: 30px;
+  }
+}
+
+@media (max-height: 680px) {
+  :root {
+    --tile-size: clamp(40px, 6.6vh, 52px);
+    --tile-gap: 4px;
+  }
+
+  .header {
+    height: 48px;
+  }
+}
